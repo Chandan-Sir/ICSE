@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ICSE Class X Java MCQ Test - Chandan Sir Classes</title>
+<style>
+  :root { --ink:#172033; --muted:#64748b; --line:#dbe2ea; --accent:#2457c5; --bg:#f4f7fb; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Arial,Helvetica,sans-serif; color:var(--ink); background:var(--bg); }
+  #questions { position:relative; }
+  .question { position:relative; isolation:isolate; }
+  .question-watermark {
+    position:absolute; z-index:3; display:flex; flex-direction:column; align-items:center;
+    color:rgba(35,55,90,.14); font-weight:800; letter-spacing:1.2px;
+    font-size:10px; line-height:1.35; white-space:nowrap; transform:rotate(-28deg);
+    text-align:center; pointer-events:none; user-select:none;
+  }
+  .question-watermark small { font-size:8px; font-weight:700; letter-spacing:.8px; }
+  @media print { .question-watermark { color:rgba(35,55,90,.12); } button { display:none; } body { background:white; } }
+  header { background:#172b55; color:white; padding:28px 18px; text-align:center; }
+  header h1 { margin:0 0 8px; font-size:clamp(22px,4vw,32px); }
+  header p { margin:5px 0; color:#e5edff; }
+  main { max-width:850px; margin:22px auto; padding:0 14px 40px; }
+  .panel { background:rgba(255,255,255,.96); border:1px solid var(--line); border-radius:14px; padding:20px; margin-bottom:16px; box-shadow:0 5px 18px rgba(20,35,65,.05); }
+  .meta { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; }
+  .pill { background:#edf3ff; color:#244a9a; border-radius:20px; padding:7px 12px; font-size:13px; font-weight:700; }
+  .progress-row { display:flex; justify-content:space-between; gap:12px; color:var(--muted); font-size:14px; margin-bottom:8px; }
+  .track { height:9px; background:#e8edf4; border-radius:20px; overflow:hidden; }
+  .bar { height:100%; width:0; background:#23945d; transition:width .2s; }
+  .question { padding:18px 0; border-bottom:1px solid var(--line); }
+  .question:last-child { border-bottom:0; }
+  .question h3 { font-size:16px; line-height:1.5; margin:0 0 12px; }
+  .option { display:flex; gap:10px; align-items:flex-start; padding:9px 10px; margin:6px 0; border:1px solid #e4e9f0; border-radius:9px; cursor:pointer; background:#fff; }
+  .option:hover { border-color:#9bb4e8; background:#f8faff; }
+  .option input { margin-top:3px; accent-color:var(--accent); }
+  button { border:0; border-radius:9px; padding:12px 18px; font-size:15px; font-weight:700; cursor:pointer; }
+  .primary { background:var(--accent); color:white; }
+  .secondary { background:#e9eef6; color:#1e3155; }
+  button:disabled { opacity:.55; cursor:not-allowed; }
+  .actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
+  #result { display:none; }
+  .score { font-size:34px; font-weight:800; color:#1c7a4a; margin:4px 0; }
+  .feedback { font-size:13px; color:var(--muted); margin-top:7px; line-height:1.45; }
+  .correct { border-color:#8bd0a9; background:#f0fbf4; }
+  .incorrect { border-color:#efaaaa; background:#fff5f5; }
+  footer { text-align:center; color:var(--muted); font-size:12px; padding:18px; }
+</style>
+</head>
+<body>
+<header>
+  <p style="font-weight:800;letter-spacing:2px;margin:0 0 10px;color:#ffffff">CHANDAN SIR CLASSES</p>
+  <h1>ICSE Class X – Computer Applications (Java)</h1>
+  <p>Section A · Question 1 · Multiple Choice Practice Test</p>
+  <div class="meta" style="justify-content:center">
+    <span class="pill">20 Questions</span><span class="pill">20 Marks</span><span class="pill">Suggested time: 30 minutes</span>
+  </div>
+</header>
+<main>
+  <section class="panel">
+    <h2 style="margin-top:0">Instructions</h2>
+    <ul>
+      <li>Each question carries 1 mark.</li>
+      <li>Select one correct option for every question.</li>
+      <li>Submit the test to view your score and explanations.</li>
+      <li>You can change your answers before submitting.</li>
+    </ul>
+    <div class="progress-row"><span>Questions attempted</span><strong id="count">0 / 20</strong></div>
+    <div class="track"><div class="bar" id="bar"></div></div>
+  </section>
+  <form id="quiz" class="panel">
+    <div id="questions"></div>
+    <div class="actions"><button class="primary" type="submit" id="submit">Submit Test</button><button class="secondary" type="reset" id="reset">Clear Answers</button></div>
+  </form>
+  <section class="panel" id="result" aria-live="polite">
+    <h2 style="margin-top:0">Your Result</h2>
+    <div class="score" id="score"></div>
+    <p id="summary"></p>
+    <button class="secondary" id="review" type="button">Show correct answers and explanations</button>
+    <button class="primary" id="retake" type="button">Retake Test</button>
+    <div id="explanations"></div>
+  </section>
+  <footer>CHANDAN SIR CLASSES · ICSE Class X Java Practice Test</footer>
+</main>
+<script>
+const questions = [
+{q:"Which of the following is a valid identifier in Java?",o:["2marks","total_marks","class","float"],a:1,e:"An identifier can contain underscores but cannot begin with a digit or be a reserved keyword."},
+{q:"Which of the following is not a primitive data type in Java?",o:["int","char","String","boolean"],a:2,e:"String is a class, not a primitive data type."},
+{q:'What will be the output of System.out.println(10 + 20 + "Java")?',o:["1020Java","30Java","Java30","Compilation error"],a:1,e:"Addition takes place first from left to right: 10 + 20 = 30, then concatenation."},
+{q:"Which operator is known as the conditional operator?",o:["&&","?:","!","%"],a:1,e:"The ternary operator ?: is the conditional operator."},
+{q:"What is the output of 17 / 5 in Java?",o:["3.4","3","2","4"],a:1,e:"Both operands are integers, so integer division gives 3."},
+{q:"Which method is used to find the length of a String?",o:["size()","count()","length()","length"],a:2,e:"The String method length() returns the number of characters."},
+{q:"What is the output of: System.out.println(Math.ceil(4.2));",o:["4","5","4.0","5.0"],a:3,e:"Math.ceil() returns the smallest double value greater than or equal to the argument, which is 5.0."},
+{q:"Which of the following is a correct declaration of a character variable?",o:['char ch = "A";',"char ch = 'A';","character ch = 'A';","Char ch = A;"],a:1,e:"A char literal is enclosed in single quotation marks."},
+{q:"What is the value of x after executing int x = 5; x *= 3 + 2;?",o:["17","25","15","10"],a:1,e:"The expression is equivalent to x = x * (3 + 2), giving 25."},
+{q:"Which statement is used to terminate a loop immediately?",o:["continue","break","return","exit"],a:1,e:"break terminates the nearest enclosing loop or switch."},
+{q:"How many times will the following loop execute? for(int i=1; i<=5; i++)",o:["4","5","6","Infinite"],a:1,e:"The loop executes for i = 1, 2, 3, 4 and 5."},
+{q:"Which of the following is the correct method to compare two String objects by content?",o:["==","equals()","compare","compareTo only"],a:1,e:"equals() checks whether two strings have the same contents."},
+{q:'What is the output of: System.out.println("COMPUTER".substring(2,5));',o:["MPU","MPUT","PUT","OMP"],a:0,e:"substring(2,5) extracts characters at indices 2, 3 and 4: MPU."},
+{q:"Which keyword is used to inherit a class in Java?",o:["implements","inherits","extends","super"],a:2,e:"The extends keyword establishes class inheritance."},
+{q:"What is the output of: System.out.println(5 + 2 * 3);",o:["21","11","15","13"],a:1,e:"Multiplication has precedence over addition: 5 + 6 = 11."},
+{q:"Which of the following is the correct way to create an object of class Student?",o:["Student = new Student();","Student s = new Student();","new Student s;","object s = Student();"],a:1,e:"An object is created using the new keyword and the constructor."},
+{q:"What is the output of: System.out.println('A' + 1);",o:["A1","B","66","65"],a:2,e:"The character 'A' has Unicode value 65. Adding 1 gives 66."},
+{q:"Which of the following is an entry-controlled loop?",o:["do-while","while","Both while and for","None"],a:2,e:"Both while and for loops check their conditions before executing the loop body."},
+{q:"Which access specifier makes a member accessible only within its own class?",o:["public","protected","private","default"],a:2,e:"private restricts access to within the declaring class."},
+{q:'What will be the output of: System.out.println("ICSE".charAt(2));',o:["I","C","S","E"],a:2,e:"String indexing starts at 0. Index 2 contains S."}
+];
+const host = document.getElementById("questions");
+questions.forEach((q,i)=>{
+  const section=document.createElement("section"); section.className="question"; section.id="q"+i;
+  const h=document.createElement("h3"); h.textContent=`Q${i+1}. ${q.q}`; section.appendChild(h);
+  q.o.forEach((opt,j)=>{
+    const label=document.createElement("label"); label.className="option";
+    const radio=document.createElement("input"); radio.type="radio"; radio.name="q"+i; radio.value=j;
+    radio.addEventListener("change",updateProgress);
+    const span=document.createElement("span"); span.textContent=String.fromCharCode(65+j)+". "+opt;
+    label.append(radio,span); section.appendChild(label);
+  });
+  const watermark=document.createElement("span");
+  watermark.className="question-watermark";
+  watermark.setAttribute("aria-hidden","true");
+  watermark.innerHTML="CHANDAN SIR<small>9831688800</small>";
+  watermark.style.top=(28+Math.random()*42)+"%";
+  watermark.style.left=(12+Math.random()*48)+"%";
+  section.appendChild(watermark);
+  host.appendChild(section);
+});
+function updateProgress(){
+  const n=questions.filter((q,i)=>document.querySelector(`input[name="q${i}"]:checked`)).length;
+  document.getElementById("count").textContent=`${n} / 20`;
+  document.getElementById("bar").style.width=(n/20*100)+"%";
+}
+document.getElementById("quiz").addEventListener("submit",e=>{
+  e.preventDefault();
+  let score=0, attempted=0;
+  questions.forEach((q,i)=>{
+    const chosen=document.querySelector(`input[name="q${i}"]:checked`);
+    if(chosen){attempted++; if(Number(chosen.value)===q.a) score++;}
+  });
+  document.getElementById("score").textContent=`${score} / 20`;
+  document.getElementById("summary").textContent=`Percentage: ${score*5}% · Attempted: ${attempted}/20 · Correct: ${score} · Incorrect or unanswered: ${20-score}`;
+  document.getElementById("result").style.display="block";
+  document.getElementById("result").scrollIntoView({behavior:"smooth"});
+  document.getElementById("submit").disabled=true;
+  document.querySelectorAll('#quiz input').forEach(el=>el.disabled=true);
+});
+document.getElementById("review").addEventListener("click",()=>{
+  const box=document.getElementById("explanations"); box.innerHTML="";
+  questions.forEach((q,i)=>{
+    const chosen=document.querySelector(`input[name="q${i}"]:checked`);
+    const div=document.createElement("div"); div.className="question";
+    const h=document.createElement("h3"); h.textContent=`Q${i+1}. Correct answer: ${String.fromCharCode(65+q.a)}. ${q.o[q.a]}`;
+    const p=document.createElement("p"); p.className="feedback"; p.textContent=q.e;
+    div.append(h,p);
+    if(chosen && Number(chosen.value)!==q.a){const wrong=document.createElement("p");wrong.className="feedback";wrong.textContent="Your answer: "+String.fromCharCode(65+Number(chosen.value))+". "+q.o[Number(chosen.value)];div.appendChild(wrong);}
+    box.appendChild(div);
+  });
+});
+function resetTest(){
+  document.getElementById("result").style.display="none";
+  document.getElementById("explanations").innerHTML="";
+  document.getElementById("submit").disabled=false;
+  document.querySelectorAll('#quiz input').forEach(el=>el.disabled=false);
+  updateProgress();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+document.getElementById("retake").addEventListener("click",()=>{document.getElementById("quiz").reset();resetTest();});
+document.getElementById("reset").addEventListener("click",()=>setTimeout(resetTest,0));
+</script>
+</body>
+</html>
